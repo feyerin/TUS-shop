@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, watch } from 'vue'
 
 import type { Product } from '~/type/product'
 
@@ -8,15 +7,10 @@ useHead({
   title: 'Collections - Sales'
 })
 
-const route = useRoute()
-const { getProducts } = useProductApi();
-
-const slug = computed(() => route.params.slug as string)
+const { getProducts } = useProductApi()
 
 const page = ref(1)
 const limit = 12
-
-const category = computed(() => slug.value)
 
 const products = ref<Product[]>([])
 const hasMore = ref(true)
@@ -24,20 +18,20 @@ const hasMore = ref(true)
 const {
   data,
   pending: loading,
-  error,
-  refresh
+  error
 } = await useAsyncData(
   'sale',
   async () => {
     const response = await getProducts({
       page: page.value,
       limit,
+      tags: 'sales'
     })
 
     return response.data
   },
   {
-    watch: [page, category]
+    watch: [page]
   }
 )
 
@@ -58,12 +52,6 @@ watch(
   },
   { immediate: true }
 )
-
-watch(category, async () => {
-  page.value = 1
-  products.value = []
-  await refresh()
-})
 
 const loadMore = async () => {
   if (loading.value || !hasMore.value) return
