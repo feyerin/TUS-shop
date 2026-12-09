@@ -26,7 +26,7 @@ const formatPrice = (price: number) => {
   <NuxtLink :to="`/products/${slug}`" class="block">
     <div class="group cursor-pointer">
       <!-- IMAGE -->
-      <div class="relative overflow-hidden bg-gray-100 mb-3 md:mb-4">
+      <div class="relative overflow-hidden aspect-square bg-gray-100 mb-3 md:mb-4">
         <!-- SOLD OUT -->
         <div
           v-if="soldOut"
@@ -38,7 +38,7 @@ const formatPrice = (price: number) => {
         <img
           :src="imageUrl"
           :alt="name"
-          class="w-full h-auto block transition duration-700"
+          class="w-full h-full object-contain block transition duration-700"
         />
 
         <!-- HOVER -->

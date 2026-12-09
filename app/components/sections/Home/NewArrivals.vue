@@ -152,13 +152,13 @@ watch(
         class="w-[260px] shrink-0 group cursor-pointer"
       >
         <div
-          class="relative overflow-hidden bg-gray-100"
+          class="relative overflow-hidden aspect-square bg-gray-100"
           @click="openQuickView(product)"
         >
           <img
             :src="product.imageUrl"
             :alt="product.name"
-            class="w-full h-auto block transition duration-700 group-hover:scale-105"
+            class="w-full h-full object-contain block transition duration-700 group-hover:scale-105"
           />
         </div>
 
