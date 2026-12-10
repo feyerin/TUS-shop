@@ -115,12 +115,11 @@ const closeDrawer = () => {
   isDrawerOpen.value = false
 }
 
-const toggleSelection = (list: string[], slug: string) => {
-  const idx = list.indexOf(slug)
-  if (idx === -1) {
-    list.push(slug)
+const selectBrand = (slug: string) => {
+  if (draftBrands.value.includes(slug)) {
+    draftBrands.value = []
   } else {
-    list.splice(idx, 1)
+    draftBrands.value = [slug]
   }
 }
 
@@ -412,10 +411,11 @@ onUnmounted(() => {
                     class="flex items-center gap-3 cursor-pointer text-sm text-gray-700 hover:text-black"
                   >
                     <input
-                      type="checkbox"
+                      type="radio"
+                      name="brand-filter"
                       :checked="draftBrands.includes(brand.slug)"
                       class="w-4 h-4 accent-black cursor-pointer"
-                      @change="toggleSelection(draftBrands, brand.slug)"
+                      @change="selectBrand(brand.slug)"
                     />
                     <span>{{ brand.name }}</span>
                   </label>

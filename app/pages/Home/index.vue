@@ -32,6 +32,8 @@ const collectionSection = computed(() =>
   )
 )
 
+console.log(collectionSection.value, "featuredProducts.value")
+
 const collectionSection2 = computed(() =>
   dynamicSections.value.find(
     section => section.sectionKey === "collection_section_2"
@@ -55,6 +57,7 @@ const collectionSection2 = computed(() =>
         :title="collectionSection?.content.title"
         :subtitle="collectionSection?.content.subtitle"
         :image="collectionSection?.content.image"
+        :images="collectionSection?.content.images"
         :buttonText="collectionSection?.content.buttonText"
         :buttonLink="collectionSection?.content.buttonLink"
       />
